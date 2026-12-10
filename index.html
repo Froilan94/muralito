@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10291e">
+  <meta name="description" content="UnA misión navideña para recuperar los logros del Departamento de Contabilidad y Finanzas.">
+  <title>El Grinch se robó nuestro Muralito de Logros | Contabilidad y Finanzas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="snow" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#" id="homeLink"><span class="brand-mark">✦</span><span>CONTABILIDAD <small>& FINANZAS</small></span></a>
+    <span class="top-note">OPERACIÓN NAVIDAD <b>·</b> ARCHIVO CONFIDENCIAL</span>
+  </header>
+
+  <main class="stage" id="stage">
+    <section class="screen active" data-screen="intro">
+      <div class="screen-wrap intro-layout">
+        <div class="intro-copy">
+          <p class="eyebrow"><span class="pulse"></span> TENEMOS UN PEQUEÑO PROBLEMA...</p>
+          <h1>¡Alguien se robó<br><em>nuestro Muralito de Logros!</em></h1>
+          <p class="lead">El Departamento de Contabilidad y Finanzas tenía listo su Muralito de Logros para el buró, pero el Grinch se adelantó y lo escondió. Para recuperarlo, tendremos que superar sus pequeñas trampas.</p>
+          <button class="btn btn-primary" id="startBtn">Comenzar la búsqueda <span>↘</span></button>
+          <p class="micro">6 misiones · 6 piezas · 1 escondite secreto</p>
+        </div>
+        <div class="intro-art">
+          <div class="halo"></div>
+          <div class="grinch">
+            <div class="grinch-head">
+              <div class="tuft"></div><div class="brow brow-left"></div><div class="brow brow-right"></div>
+              <div class="eye eye-left"><i></i></div><div class="eye eye-right"><i></i></div>
+              <div class="nose"></div><div class="cheek cheek-left"></div><div class="cheek cheek-right"></div>
+              <div class="mouth"></div>
+            </div>
+            <div class="speech" id="speech">¿Buscando algo? ¡Qué pena! 😏</div>
+            <div class="grinch-label">EL SOSPECHOSO #1</div>
+          </div>
+          <span class="decor decor-star">✦</span><span class="decor decor-gift">🎁</span><span class="decor decor-tree">🎄</span>
+        </div>
+      </div>
+    </section>
+    <section class="screen" data-screen="mission">
+      <div class="screen-wrap mission-layout">
+        <div class="mission-photo-wrap">
+          <div class="photo-frame"><img id="missionPhoto" src="" alt=""></div>
+          <span class="photo-caption" id="photoCaption"></span>
+          <div class="photo-spark">✦</div>
+        </div>
+        <div class="mission-content">
+          <p class="eyebrow" id="missionEyebrow">MISIÓN 01 · ARCHIVO BAJO LLAVE</p>
+          <h2 id="missionTitle">Un logro por recuperar</h2>
+          <p class="mission-intro">El Grinch puso una clave para proteger este logro. Lee la pista, descifra la pieza y recupera el expediente.</p>
+          <div class="clue-card"><span>PISTA DEL GRINCH</span><p id="missionHint"></p></div>
+          <form id="missionForm" class="answer-form">
+            <label for="missionAnswer">Tu clave</label>
+            <div class="input-row"><input id="missionAnswer" autocomplete="off" placeholder="Escribe la clave" required><button class="btn btn-primary">Desbloquear</button></div>
+          </form>
+          <p class="status" id="missionStatus" aria-live="polite"></p>
+          <div class="achievement hidden" id="achievement">
+            <div class="achievement-top"><span>✦ LOGRO RECUPERADO</span><b id="pieceLabel"></b></div>
+            <p id="achievementDescription"></p>
+            <div class="piece-note">Pieza del mensaje: <strong id="pieceValue"></strong> <small>Guárdala para el desafío final.</small></div>
+          </div>
+          <button class="btn btn-secondary hidden" id="continueBtn">Siguiente misión <span>→</span></button>
+        </div>
+      </div>
+    </section>
+    <section class="screen" data-screen="final">
+      <div class="screen-wrap final-layout">
+        <div class="final-copy">
+          <p class="eyebrow">EL ÚLTIMO DESAFÍO</p>
+          <h2>¿Dónde escondió<br><em>el Muralito de Logros?</em></h2>
+          <p class="lead">Ya tienes las seis piezas. Júntalas en el orden en que las encontraste y escribe el mensaje completo para descubrir el escondite.</p>
+          <div class="tiles" id="tiles"></div>
+          <form id="finalForm" class="answer-form">
+            <label for="finalAnswer">Mensaje secreto</label>
+            <div class="input-row"><input id="finalAnswer" autocomplete="off" placeholder="Escribe la frase completa" required><button class="btn btn-primary">Revelar</button></div>
+          </form>
+          <p class="status" id="finalStatus" aria-live="polite"></p>
+        </div>
+        <div class="final-art"><div class="gift-box">🔒<span>?</span></div><p>NO ABRIR... según el Grinch</p></div>
+      </div>
+    </section>
+    <section class="screen" data-screen="reveal">
+      <div class="reveal-wrap">
+        <p class="eyebrow">¡CASO RESUELTO!</p>
+        <h2>¡Lo encontramos!</h2>
+        <p class="reveal-lead" id="revealLocation"></p>
+        <figure class="xmas-card"><img src="assets/tarjeta-navidad.png" alt="Tarjeta de Navidad del equipo de Contabilidad y Finanzas"></figure>
+        <a class="btn btn-primary" id="downloadCard" href="assets/tarjeta-navidad.png" download="Tarjeta-Navidad-Contabilidad-y-Finanzas.png">Descargar tarjeta 🎄</a>
+        <p class="reveal-note">El Grinch podrá esconder un cartel, pero nunca el trabajo y los resultados de un gran equipo.</p>
+        <div class="grinch-last">«¡Bah! Yo solo lo estaba cuidando... ¡de nada!» — El Grinch</div>
+        <div class="recovered-stamp">MURALITO DE LOGROS RECUPERADO ✦</div>
+      </div>
+    </section>
+    <div class="grinch-roamer" id="roamer" role="button" tabindex="0" aria-label="Grinch travieso">
+      <div class="roamer-bubble" id="roamerBubble">¡No me atraparás!</div>
+      <svg viewBox="0 0 100 112" aria-hidden="true">
+        <ellipse cx="50" cy="106" rx="27" ry="4" fill="#0002"/>
+        <path d="M20 43Q9 14 30 29Q48 5 68 28Q94 13 79 49" fill="#73a83d"/>
+        <ellipse cx="50" cy="65" rx="34" ry="37" fill="#83b941" stroke="#477b31" stroke-width="2"/>
+        <ellipse cx="50" cy="78" rx="20" ry="17" fill="#b6d66a"/>
+        <path d="M20 48Q35 30 48 43M55 43Q70 29 83 48" fill="none" stroke="#477b31" stroke-width="5" stroke-linecap="round"/>
+        <g class="blink-eyes"><ellipse cx="38" cy="56" rx="9" ry="11" fill="#fff"/><ellipse cx="62" cy="56" rx="9" ry="11" fill="#fff"/><circle cx="40" cy="57" r="4" fill="#27352b"/><circle cx="60" cy="57" r="4" fill="#27352b"/></g>
+        <path d="M45 68Q50 73 55 68" fill="none" stroke="#477b31" stroke-width="3" stroke-linecap="round"/>
+        <path d="M35 83Q51 95 68 80" fill="none" stroke="#8d332c" stroke-width="4" stroke-linecap="round"/>
+        <path d="M17 68Q5 61 10 79Q17 89 26 80M82 68Q95 59 91 79Q84 89 75 80" fill="#83b941"/>
+        <path d="M32 99l-10 8m43-8 10 8" stroke="#b83d38" stroke-width="7" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Navegación de misiones">
+    <button class="nav-btn" id="prevBtn" disabled>← Anterior</button>
+    <div class="nav-center"><span id="navLabel">INTRODUCCIÓN</span><div class="dots" id="dots"></div></div>
+    <button class="nav-btn" id="nextBtn">Siguiente →</button>
+  </nav>
+  <script src="script.js?v=3"></script>
+</body>
+</html>
